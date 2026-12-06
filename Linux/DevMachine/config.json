@@ -11,17 +11,5 @@
         "Token": "xxxxxxxxxxxx"
     },
     "Linux": {
-        "Tools": {
-            "Apt": [
-                "curl",
-                "golang-"
-            ],
-            "Snap": [
-
-            ],
-            "Links": [
-
-            ]
-        }
     }
 }
