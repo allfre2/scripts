@@ -77,7 +77,7 @@ EOF
     sudo apt update && sudo apt install bruno
 
     # draw.io
-    wget https://github.com/jgraph/drawio-desktop/releases/latest/download/draw.io-amd64.deb
+    wget https://github.com/jgraph/drawio-desktop/releases/latest/download/drawio-amd64-32.8.0.deb
     sudo apt install ./draw.io-amd64.deb
 
     # Tilix, terminal emulator (found it to be very useful for development)
