@@ -85,4 +85,7 @@ EOF
 
     # Lazygit (kinda useful)
     go install github.com/jesseduffield/lazygit@latest
+
+    # Fuzzy finder (I'm sure it will be useful at some point)
+    sudo apt install fzf
 }
