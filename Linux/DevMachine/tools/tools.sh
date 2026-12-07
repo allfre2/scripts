@@ -82,4 +82,7 @@ EOF
 
     # Tilix, terminal emulator (found it to be very useful for development)
     sudo apt install tilix
+
+    # Lazygit (kinda useful)
+    go install github.com/jesseduffield/lazygit@latest
 }
