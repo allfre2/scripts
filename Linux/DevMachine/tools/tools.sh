@@ -17,7 +17,15 @@ install_tools() {
     nvm install lts
 
     # Go programming language and related tools
-    sudo apt install golang-go gopls delve -y
+    LATEST_GO_PACKAGE=$(curl -sL 'https://go.dev/dl/?mode=json' \
+    | python3 -c 'import sys,json; print(json.load(sys.stdin)[0]["version"])')
+    wget "https://go.dev/dl/${LATEST_GO_PACKAGE}.linux-amd64.tar.gz"
+    sudo rm -rf /usr/local/go
+    sudo tar -C /usr/local -xzf ${LATEST_GO_PACKAGE}.linux-amd64.tar.gz
+    # Add to PATH permanently
+    echo 'export PATH=/usr/local/go/bin:$PATH' >> ~/.profile
+    source ~/.profile
+    go version
 
     # .NET SDK 10.0
     wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh
