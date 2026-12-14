@@ -1,0 +1,8 @@
+services:
+  devmachine-test:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-ubuntu:22.04}
+    image: devmachine-test:${TEST_TAG:-ubuntu-22.04}
+    command: ["/bin/bash", "-lc", "./test-tools.sh"]

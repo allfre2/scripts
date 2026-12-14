@@ -3,17 +3,12 @@
 install_tools() {
     sudo apt update
 
-    sudo apt install git -y
-
-    sudo apt install gh -y
-
-    sudo apt install curl -y
-
-    sudo apt install wget -y
+    sudo apt install -y git gh curl wget python3 gpg
 
     # NVM (Node Version Manager) to manage Node.js versions
     curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.8/install.sh | bash
-    source ~/.bashrc
+    export NVM_DIR="$HOME/.nvm"
+    source "$NVM_DIR/nvm.sh"
     nvm install lts
 
     # Go programming language and related tools
@@ -32,14 +27,17 @@ install_tools() {
     chmod +x ./dotnet-install.sh
     ./dotnet-install.sh --channel 10.0
     rm ./dotnet-install.sh
+    echo 'export DOTNET_ROOT=$HOME/.dotnet' >> ~/.profile
+    echo 'export PATH=$DOTNET_ROOT:$PATH' >> ~/.profile
+    source ~/.profile
 
-    # sudo apt-get remove docker docker-engine docker.io containerd runc
-    sudo apt install -y docker docker-ce docker-ce-cli docker-buildx docker-buildx-plugin docker.io docker-clean docker-compose docker-compose-plugin docker-compose-v2 docker-registry docker-secrets-engine
+    sudo apt install -y docker.io docker-compose-v2
 
     # postman
     wget https://dl.pstmn.io/download/latest/linux64 -O postman.tar.gz
     sudo tar -xzf postman.tar.gz -C /opt/
     sudo ln -s /opt/Postman/Postman /usr/bin/postman
+    mkdir -p ~/.local/share/applications
     install -t ~/.local/share/applications/ /opt/Postman/app/resources/Postman.desktop
 
     # insomnia
@@ -48,13 +46,13 @@ install_tools() {
     sudo rm kong-insomnia.asc
     echo "deb [signed-by=/etc/apt/keyrings/kong-insomnia.gpg] https://packages.konghq.com/public/insomnia/deb/ubuntu focal main" | sudo tee /etc/apt/sources.list.d/insomnia.list
     sudo apt update
-    sudo apt install insomnia
+    sudo apt install -y insomnia
     
     # Dbeaver
     wget -O - https://dbeaver.io/debs/dbeaver.gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/dbeaver.gpg.key
     echo "deb [signed-by=/usr/share/keyrings/dbeaver.gpg.key] https://dbeaver.io/debs/dbeaver-ce /" | sudo tee /etc/apt/sources.list.d/dbeaver.list
     sudo apt update
-    sudo apt install dbeaver-ce
+    sudo apt install -y dbeaver-ce
     
     # VSCode
     curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft.gpg
@@ -67,13 +65,13 @@ Architectures: amd64,arm64,armhf
 Signed-By: /usr/share/keyrings/microsoft.gpg
 EOF
     sudo apt update
-    sudo apt install code
+    sudo apt install -y code
 
     # Brave browser
     sudo curl -fsSLo /usr/share/keyrings/brave-browser-archive-keyring.gpg https://brave-browser-apt-release.s3.brave.com/brave-browser-archive-keyring.gpg
     sudo curl -fsSLo /etc/apt/sources.list.d/brave-browser-release.sources https://brave-browser-apt-release.s3.brave.com/brave-browser.sources
     sudo apt update
-    sudo apt install brave-browser
+    sudo apt install -y brave-browser
 
     # Bruno
     sudo mkdir -p /etc/apt/keyrings
@@ -82,18 +80,18 @@ EOF
     sudo chmod 644 /etc/apt/keyrings/bruno.gpg
     echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/bruno.gpg] http://debian.usebruno.com/ bruno stable" \
     | sudo tee /etc/apt/sources.list.d/bruno.list
-    sudo apt update && sudo apt install bruno
+    sudo apt update && sudo apt install -y bruno
 
     # draw.io
-    wget https://github.com/jgraph/drawio-desktop/releases/latest/download/drawio-amd64-32.8.0.deb
-    sudo apt install ./draw.io-amd64.deb
+    wget https://github.com/jgraph/drawio-desktop/releases/latest/download/drawio-amd64-32.8.0.deb -O drawio-amd64.deb
+    sudo apt install -y ./drawio-amd64.deb
 
     # Tilix, terminal emulator (found it to be very useful for development)
-    sudo apt install tilix
+    sudo apt install -y tilix
 
     # Lazygit (kinda useful)
     go install github.com/jesseduffield/lazygit@latest
 
     # Fuzzy finder (I'm sure it will be useful at some point)
-    sudo apt install fzf
+    sudo apt install -y fzf
 }

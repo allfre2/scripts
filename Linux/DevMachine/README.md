@@ -23,7 +23,8 @@ chmod +x ./setup..sh
 ### Setup Github Keys and download all repositories
 
 Configure the [config.json](./config.json) json file with your preferences and
-the github token just generated.
+the github token just generated. Also replace the clone urls to contain the organization
+name.
 
 ```bash
 ./setup.sh --git
@@ -34,6 +35,10 @@ the github token just generated.
 ```bash
 ./setup.sh --apps
 ```
+
+### Run local tests in different linux distros
+
+Change the .env file to match versions of your linux distro.
 
 (!) Note: tries to avoid using snap at all cost, my experience has been that
 applications installed with snap take way too much resources to run and
