@@ -92,6 +92,11 @@ EOF
     # Lazygit (kinda useful)
     go install github.com/jesseduffield/lazygit@latest
 
+    # Lazydocker (same author of lazygit)
+    curl https://raw.githubusercontent.com/jesseduffield/lazydocker/master/scripts/install_update_linux.sh | bash
+    echo 'export PATH="$HOME/.local/bin:$PATH"' >> ./.profile  
+    source ~/.profile
+
     # Fuzzy finder (I'm sure it will be useful at some point)
     sudo apt install -y fzf
 }
